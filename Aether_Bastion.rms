@@ -1,0 +1,296 @@
+; AETHER BASTION
+; Random map script for Age of Empires II: DE
+; Basin + bridge-focused landings for 1v1 to 8v8
+
+#include_drs random_map.def 54000
+
+<PLAYER_SETUP>
+behavior_version 1
+random_placement
+
+<LAND_GENERATION>
+base_terrain GRASS2
+
+; Central water core with controlled bridge lanes.
+create_land
+{
+  terrain_type DEEP_WATER
+  land_percent 12
+  land_position 50 50
+  land_conformity 1
+  set_circular_base
+  border_fuzziness 0
+  min_placement_distance 2
+}
+
+create_land
+{
+  terrain_type SHALLOW_WATER
+  land_percent 14
+  land_position 50 50
+  land_conformity 1
+  set_circular_base
+  border_fuzziness 0
+  min_placement_distance 2
+}
+
+create_player_lands
+{
+  terrain_type DIRT
+  land_percent 35
+  base_size 9
+  border_fuzziness 12
+  other_zone_avoidance_distance 10
+  set_zone_by_team
+}
+
+create_land
+{
+  terrain_type GRASS3
+  land_percent 2
+  left_border 12
+  right_border 12
+  top_border 12
+  bottom_border 12
+  border_fuzziness 16
+  land_id 20
+}
+
+create_land
+{
+  terrain_type GRASS3
+  land_percent 2
+  left_border 12
+  right_border 12
+  top_border 12
+  bottom_border 12
+  border_fuzziness 16
+  land_id 21
+}
+
+<ELEVATION_GENERATION>
+create_elevation 4
+{
+  base_terrain GRASS2
+  number_of_clumps 16
+  number_of_tiles 2800
+  set_scale_by_size
+  set_scale_by_groups
+}
+
+create_elevation 2
+{
+  base_terrain GRASS3
+  number_of_clumps 14
+  number_of_tiles 1700
+  set_scale_by_size
+}
+
+create_elevation 3
+{
+  base_terrain DIRT
+  number_of_clumps 8
+  number_of_tiles 700
+  set_scale_by_size
+}
+
+<CLIFF_GENERATION>
+min_number_of_cliffs 10
+max_number_of_cliffs 16
+min_length_of_cliff 4
+max_length_of_cliff 9
+cliff_curliness 16
+min_distance_cliffs 2
+
+<TERRAIN_GENERATION>
+create_terrain FOREST
+{
+  base_terrain GRASS2
+  land_percent 11
+  number_of_clumps 35
+  clumping_factor 24
+  set_avoid_player_start_areas
+  set_scale_by_size
+}
+
+create_terrain PINE_FOREST
+{
+  base_terrain FOREST
+  land_percent 9
+  number_of_clumps 30
+  clumping_factor 16
+  set_avoid_player_start_areas
+  set_scale_by_size
+}
+
+create_terrain DIRT
+{
+  base_terrain GRASS2
+  land_percent 4
+  number_of_clumps 24
+  clumping_factor 18
+}
+
+create_terrain SHALLOW_WATER
+{
+  base_terrain DEEP_WATER
+  land_percent 3
+  number_of_clumps 14
+  spacing_to_other_terrain_types 1
+}
+
+<CONNECTION_GENERATION>
+; Bridges: players start connected by shallow lanes and open-land roads.
+create_connect_all_players_land
+{
+  replace_terrain WATER SHALLOW_WATER
+  replace_terrain DEEP_WATER SHALLOW_WATER
+  replace_terrain MED_WATER SHALLOW_WATER
+  terrain_cost GRASS 9
+  terrain_cost GRASS2 9
+  terrain_cost GRASS3 9
+  terrain_cost GRASS4 9
+}
+
+create_connect_all_lands
+{
+  default_terrain_replacement ROAD2
+}
+
+<OBJECTS_GENERATION>
+; Guaranteed civic start.
+create_object TOWN_CENTER
+{
+  set_place_for_every_player
+  group_placement_radius 18
+  min_distance_to_players 0
+  max_distance_to_players 0
+}
+
+create_object VILLAGER
+{
+  set_place_for_every_player
+  number_of_objects 3
+  min_distance_to_players 6
+  max_distance_to_players 6
+}
+
+create_object SCOUT
+{
+  set_place_for_every_player
+  number_of_objects 1
+  min_distance_to_players 7
+  max_distance_to_players 9
+}
+
+; Dense near-start economy.
+create_object FORAGE
+{
+  number_of_groups 4
+  number_of_objects 2
+  group_variance 1
+  group_placement_radius 3
+  set_tight_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 9
+  max_distance_to_players 13
+  min_distance_group_placement 4
+}
+
+create_object GOLD
+{
+  number_of_objects 7
+  group_placement_radius 3
+  set_tight_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 10
+  max_distance_to_players 17
+  min_distance_group_placement 3
+}
+
+create_object STONE
+{
+  number_of_objects 4
+  group_placement_radius 2
+  set_tight_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 11
+  max_distance_to_players 18
+  min_distance_group_placement 3
+}
+
+; Mid-map risk/reward mines and livestock.
+create_object GOLD
+{
+  number_of_objects 14
+  set_scaling_to_map_size
+  set_gaia_object_only
+  min_distance_to_players 34
+  max_distance_to_players 120
+}
+
+create_object SHEEP
+{
+  number_of_objects 5
+  number_of_groups 3
+  set_loose_grouping
+  set_gaia_object_only
+  min_distance_to_players 18
+  max_distance_to_players 36
+}
+
+create_object DEER
+{
+  number_of_objects 4
+  number_of_groups 2
+  set_loose_grouping
+  set_gaia_object_only
+  min_distance_to_players 14
+  max_distance_to_players 40
+  min_distance_group_placement 5
+}
+
+create_object WOLF
+{
+  percent_chance 70
+  number_of_objects 1
+  set_loose_grouping
+  set_gaia_object_only
+  set_gaia_unconvertible
+  set_scaling_to_map_size
+  min_distance_to_players 40
+  max_distance_to_players 120
+  min_distance_group_placement 12
+}
+
+create_object RELIC
+{
+  number_of_objects 2
+  set_scaling_to_map_size
+  set_gaia_object_only
+  min_distance_to_players 10
+  max_distance_to_players 18
+  min_distance_group_placement 12
+}
+
+create_object RELIC
+{
+  number_of_objects 2
+  set_scaling_to_map_size
+  set_gaia_object_only
+  min_distance_to_players 24
+  max_distance_to_players 55
+}
+
+create_object PINETREE
+{
+  number_of_objects 2
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 5
+  max_distance_to_players 7
+  min_distance_group_placement 2
+}

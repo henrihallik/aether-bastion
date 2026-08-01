@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mapinfo detailsText="Aether Bastion is a basin-style DE map with central shallow waters, high ground chokepoints, and relic/animal pressure. Start with solid opening resources, then fight for central power." imagepath="ui/random_map/all_maps" displayName="Aether Bastion" cannotReplace="" loadDetails="" loadBackground="ui/random_map/all_maps">
+  <loadss>ui/random_map/new_england/new_england_ss_01</loadss>
+  <loadss>ui/random_map/new_england/new_england_ss_02</loadss>
+  <loadss>ui/random_map/new_england/new_england_ss_03</loadss>
+</mapinfo>
